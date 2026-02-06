@@ -1,0 +1,5 @@
+# Dependências do Extrator de Backup iOS
+
+# Biblioteca de criptografia principal (AES, PBKDF2, Hashing)
+# Essencial para descriptografar os arquivos e chaves do backup.
+pycryptodome>=3.15.0
