@@ -864,7 +864,7 @@ class App:
     """
     def __init__(self, root):
         self.root = root
-        self.root.title("Extrator de Backup iOS")
+        self.root.title("IBE - iOS Backup Extractor")
         self.root.geometry("900x700")
         
         # Variáveis de controle vinculadas aos widgets
@@ -881,6 +881,14 @@ class App:
 
     def _setup_ui(self):
         """Constrói o layout visual da aplicação."""
+        # --- Menu Bar ---
+        menubar = tk.Menu(self.root)
+        self.root.config(menu=menubar)
+        
+        help_menu = tk.Menu(menubar, tearoff=0)
+        menubar.add_cascade(label="Ajuda", menu=help_menu)
+        help_menu.add_command(label="Sobre", command=self._show_about)
+
         main_frame = ttk.Frame(self.root, padding="15")
         main_frame.pack(fill=tk.BOTH, expand=True)
         
@@ -936,6 +944,14 @@ class App:
         scroll = ttk.Scrollbar(grp_log, command=self.txt_log.yview)
         scroll.pack(side=tk.RIGHT, fill=tk.Y)
         self.txt_log.config(yscrollcommand=scroll.set)
+
+    def _show_about(self):
+        """Exibe a janela de informações sobre o software."""
+        msg = (
+            "IBE - iOS Backup Extractor V. 1.0 beta\n"
+            "Repositório em https://github.com/tiagotjferr/IBE"
+        )
+        messagebox.showinfo("Sobre", msg)
 
     def _log(self, msg):
         """Adiciona mensagem ao log visual da GUI."""
